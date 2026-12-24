@@ -11,6 +11,7 @@ Una skill no es un programa. Es una carpeta con instrucciones. La unidad que se 
 | [`brainstorming`](skills/brainstorming/) | Especificar y desglosar una idea | `/brainstorming` |
 | [`writing-plans`](skills/writing-plans/) | Armar el plan a partir de una especificación aprobada | `/writing-plans` |
 | [`development`](skills/development/) | Construir el software siguiendo el plan aprobado | `/development` |
+| [`documentation`](skills/documentation/) | Documentar el repositorio o el proyecto | `/documentation` |
 
 Orden de uso:
 
@@ -19,14 +20,17 @@ Orden de uso:
 3. Llamas a `writing-plans` y obtienes el plan.
 4. Apruebas el plan.
 5. Llamas a `development` para construir.
+6. Llamas a `documentation` cuando quieras documentar el repositorio o el proyecto.
 
-`brainstorming` no arma el plan y no programa. `writing-plans` no ejecuta el desarrollo. `development` no inventa requisitos: si algo no se entiende o falta definirlo, pregunta.
+`brainstorming` no arma el plan y no programa. `writing-plans` no ejecuta el desarrollo. `development` no inventa requisitos: si algo no se entiende o falta definirlo, pregunta. `documentation` no cambia el código: escribe o actualiza la documentación a partir de lo que el proyecto ya hace.
 
 ## Origen
 
-Estas skills vienen de [obra/superpowers](https://github.com/obra/superpowers), licencia MIT. Este repo las guarda para poder descargarlas y copiarlas a un proyecto.
+`brainstorming` y `writing-plans` vienen de [obra/superpowers](https://github.com/obra/superpowers), licencia MIT. La copia de origen es el commit `522986dabe61efd8bee711a6ffe30df679cf6195`.
 
-La copia de origen es el commit `522986dabe61efd8bee711a6ffe30df679cf6195` de Superpowers.
+`documentation` viene de [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins/blob/main/engineering/skills/documentation/SKILL.md), licencia Apache-2.0. La copia de origen es el commit `4fa3cb92e2942d6594200fa8d2c800708e086072`.
+
+`development` se escribió en este repositorio.
 
 ## Qué hay en cada carpeta
 
@@ -44,7 +48,9 @@ skills/
 │       └── stop-server.sh
 ├── writing-plans/
 │   └── SKILL.md
-└── development/
+├── development/
+│   └── SKILL.md
+└── documentation/
     └── SKILL.md
 ```
 
@@ -73,6 +79,7 @@ mkdir -p .agents/skills
 cp -R /tmp/skill_agents/skills/brainstorming .agents/skills/
 cp -R /tmp/skill_agents/skills/writing-plans .agents/skills/
 cp -R /tmp/skill_agents/skills/development .agents/skills/
+cp -R /tmp/skill_agents/skills/documentation .agents/skills/
 ```
 
 Si usas Claude Code:
@@ -82,6 +89,7 @@ mkdir -p .claude/skills
 cp -R /tmp/skill_agents/skills/brainstorming .claude/skills/
 cp -R /tmp/skill_agents/skills/writing-plans .claude/skills/
 cp -R /tmp/skill_agents/skills/development .claude/skills/
+cp -R /tmp/skill_agents/skills/documentation .claude/skills/
 ```
 
 Para tenerlas en todos tus proyectos de esa máquina:
@@ -91,6 +99,7 @@ mkdir -p ~/.agents/skills
 cp -R /tmp/skill_agents/skills/brainstorming ~/.agents/skills/
 cp -R /tmp/skill_agents/skills/writing-plans ~/.agents/skills/
 cp -R /tmp/skill_agents/skills/development ~/.agents/skills/
+cp -R /tmp/skill_agents/skills/documentation ~/.agents/skills/
 ```
 
 ### 4. Haz que solo se usen cuando tú las llames
@@ -109,7 +118,7 @@ El agente descubre las skills al empezar. Si la sesión ya estaba abierta, ciér
 
 ### 6. Comprueba que las lee
 
-Escribe `/` en el chat. Tienen que aparecer `brainstorming`, `writing-plans` y `development`.
+Escribe `/` en el chat. Tienen que aparecer `brainstorming`, `writing-plans`, `development` y `documentation`.
 
 ### 7. Especifica la idea
 
@@ -140,6 +149,15 @@ El resultado de este paso es el plan de tareas. Revísalo antes de construir.
 Ejecuta el plan aprobado.
 Si algo no se entiende o falta definirlo, pregúntame antes de seguir.
 ```
+
+### 10. Documenta
+
+```text
+/documentation
+Documenta este repositorio.
+```
+
+La skill revisa el proyecto y escribe o actualiza la documentación. El texto visible queda en el idioma que definas. Si no defines uno, el valor por defecto es español.
 
 ## Dónde lee las skills cada agente
 
