@@ -10,7 +10,7 @@ Una skill no es un programa. Es una carpeta con instrucciones. La unidad que se 
 |---|---|---|
 | [`brainstorming`](skills/brainstorming/) | Especificar y desglosar una idea | `/brainstorming` |
 | [`writing-plans`](skills/writing-plans/) | Armar el plan a partir de una especificación aprobada | `/writing-plans` |
-| [`desarrollo`](skills/desarrollo/) | Construir el software siguiendo el plan aprobado | `/desarrollo` |
+| [`development`](skills/development/) | Construir el software siguiendo el plan aprobado | `/development` |
 
 Orden de uso:
 
@@ -18,9 +18,9 @@ Orden de uso:
 2. Apruebas esa especificación.
 3. Llamas a `writing-plans` y obtienes el plan.
 4. Apruebas el plan.
-5. Llamas a `desarrollo` para construir.
+5. Llamas a `development` para construir.
 
-`brainstorming` no arma el plan y no programa. `writing-plans` no ejecuta el desarrollo. `desarrollo` no inventa requisitos: si algo no se entiende o falta definirlo, pregunta.
+`brainstorming` no arma el plan y no programa. `writing-plans` no ejecuta el desarrollo. `development` no inventa requisitos: si algo no se entiende o falta definirlo, pregunta.
 
 ## Origen
 
@@ -44,7 +44,7 @@ skills/
 │       └── stop-server.sh
 ├── writing-plans/
 │   └── SKILL.md
-└── desarrollo/
+└── development/
     └── SKILL.md
 ```
 
@@ -72,7 +72,7 @@ Para Cursor, Grok Build o Codex:
 mkdir -p .agents/skills
 cp -R /tmp/skill_agents/skills/brainstorming .agents/skills/
 cp -R /tmp/skill_agents/skills/writing-plans .agents/skills/
-cp -R /tmp/skill_agents/skills/desarrollo .agents/skills/
+cp -R /tmp/skill_agents/skills/development .agents/skills/
 ```
 
 Si usas Claude Code:
@@ -81,7 +81,7 @@ Si usas Claude Code:
 mkdir -p .claude/skills
 cp -R /tmp/skill_agents/skills/brainstorming .claude/skills/
 cp -R /tmp/skill_agents/skills/writing-plans .claude/skills/
-cp -R /tmp/skill_agents/skills/desarrollo .claude/skills/
+cp -R /tmp/skill_agents/skills/development .claude/skills/
 ```
 
 Para tenerlas en todos tus proyectos de esa máquina:
@@ -90,7 +90,7 @@ Para tenerlas en todos tus proyectos de esa máquina:
 mkdir -p ~/.agents/skills
 cp -R /tmp/skill_agents/skills/brainstorming ~/.agents/skills/
 cp -R /tmp/skill_agents/skills/writing-plans ~/.agents/skills/
-cp -R /tmp/skill_agents/skills/desarrollo ~/.agents/skills/
+cp -R /tmp/skill_agents/skills/development ~/.agents/skills/
 ```
 
 ### 4. Haz que solo se usen cuando tú las llames
@@ -109,7 +109,7 @@ El agente descubre las skills al empezar. Si la sesión ya estaba abierta, ciér
 
 ### 6. Comprueba que las lee
 
-Escribe `/` en el chat. Tienen que aparecer `brainstorming`, `writing-plans` y `desarrollo`.
+Escribe `/` en el chat. Tienen que aparecer `brainstorming`, `writing-plans` y `development`.
 
 ### 7. Especifica la idea
 
@@ -136,7 +136,7 @@ El resultado de este paso es el plan de tareas. Revísalo antes de construir.
 ### 9. Desarrolla
 
 ```text
-/desarrollo
+/development
 Ejecuta el plan aprobado.
 Si algo no se entiende o falta definirlo, pregúntame antes de seguir.
 ```

@@ -8,6 +8,7 @@ description: Use when you have a spec or requirements for a multi-step task, bef
 ## Language
 
 - Code, identifiers, file names, folder names, commands, config keys, tests, and project structure are in English.
+- Skill names and skill instructions are in English.
 - Informative or visual text shown to a person, such as messages, prompts, errors, labels, and user documentation, uses the language the user defines.
 - If the user does not define that language, the default is Spanish.
 - A plan must name user-facing messages in that language and keep code signatures in English.
