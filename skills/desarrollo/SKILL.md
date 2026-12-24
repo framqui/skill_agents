@@ -6,6 +6,13 @@ disable-model-invocation: true
 
 # Desarrollo
 
+## Language
+
+- Code, identifiers, file names, folder names, commands, config keys, tests, and project structure are in English.
+- Informative or visual text shown to a person, such as messages, prompts, errors, labels, and user documentation, uses the language the user defines.
+- If the user does not define that language, the default is Spanish.
+- If the language of those visible texts is missing or unclear, ask before writing them.
+
 Esta skill sirve para construir software a partir de una especificación y un plan ya aprobados. No sustituye a `brainstorming` ni a `writing-plans`.
 
 La base sigue la práctica recomendada por la comunidad para agentes de código:

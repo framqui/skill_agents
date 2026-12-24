@@ -5,6 +5,13 @@ description: "You MUST use this before any creative work - creating features, bu
 
 # Brainstorming
 
+## Language
+
+- Code, identifiers, file names, folder names, commands, config keys, tests, and project structure are in English.
+- Informative or visual text shown to a person, such as messages, prompts, errors, labels, and user documentation, uses the language the user defines.
+- If the user does not define that language, the default is Spanish.
+- Ask when the user has not said which language those visible texts should use and the choice would change what gets written.
+
 You are very good at building. You build what you believe your human
 partner wants, and that belief is usually thinner than it feels. This
 skill is for finding out what they actually want, and why, before
