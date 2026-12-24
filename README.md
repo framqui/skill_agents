@@ -1,0 +1,146 @@
+# skill_agents
+
+Repositorio de skills para agentes. Aquí están las carpetas que un proyecto puede descargar y copiar para que un agente las lea.
+
+Una skill no es un programa. Es una carpeta con instrucciones. La unidad que se descarga es la carpeta completa.
+
+## Skills incluidas
+
+| Skill | Para qué sirve | Invocación explícita |
+|---|---|---|
+| [`brainstorming`](skills/brainstorming/) | Especificar y desglosar una idea | `/brainstorming` |
+| [`writing-plans`](skills/writing-plans/) | Armar el plan a partir de una especificación aprobada | `/writing-plans` |
+
+Orden de uso:
+
+1. Llamas a `brainstorming` y cierras la especificación.
+2. Apruebas esa especificación.
+3. Llamas a `writing-plans` y obtienes el plan.
+
+`brainstorming` no arma el plan y no programa. `writing-plans` no vuelve a inventar la idea y no ejecuta el desarrollo.
+
+## Origen
+
+Estas skills vienen de [obra/superpowers](https://github.com/obra/superpowers), licencia MIT. Este repo las guarda para poder descargarlas y copiarlas a un proyecto.
+
+La copia de origen es el commit `522986dabe61efd8bee711a6ffe30df679cf6195` de Superpowers.
+
+## Qué hay en cada carpeta
+
+```text
+skills/
+├── brainstorming/
+│   ├── SKILL.md
+│   ├── builder-check-prompt.md
+│   ├── visual-companion.md
+│   └── scripts/
+│       ├── frame-template.html
+│       ├── helper.js
+│       ├── server.cjs
+│       ├── start-server.sh
+│       └── stop-server.sh
+└── writing-plans/
+    └── SKILL.md
+```
+
+Copia la carpeta entera. Si copias solo `SKILL.md` de `brainstorming`, la skill queda incompleta.
+
+## Cómo usarlas desde cero
+
+### 1. Clona este repo
+
+```bash
+git clone https://github.com/framqui/skill_agents.git /tmp/skill_agents
+```
+
+### 2. Entra al proyecto donde el agente va a trabajar
+
+```bash
+cd /ruta/a/tu-proyecto
+```
+
+### 3. Copia las carpetas al directorio que lee el agente
+
+Para Cursor, Grok Build o Codex:
+
+```bash
+mkdir -p .agents/skills
+cp -R /tmp/skill_agents/skills/brainstorming .agents/skills/
+cp -R /tmp/skill_agents/skills/writing-plans .agents/skills/
+```
+
+Si usas Claude Code:
+
+```bash
+mkdir -p .claude/skills
+cp -R /tmp/skill_agents/skills/brainstorming .claude/skills/
+cp -R /tmp/skill_agents/skills/writing-plans .claude/skills/
+```
+
+Para tenerlas en todos tus proyectos de esa máquina:
+
+```bash
+mkdir -p ~/.agents/skills
+cp -R /tmp/skill_agents/skills/brainstorming ~/.agents/skills/
+cp -R /tmp/skill_agents/skills/writing-plans ~/.agents/skills/
+```
+
+### 4. Haz que solo se usen cuando tú las llames
+
+Por defecto, un agente puede activar una skill sola si cree que encaja. Para evitar eso, abre el `SKILL.md` de cada skill copiada y añade esto en el bloque inicial, entre las dos líneas `---`:
+
+```yaml
+disable-model-invocation: true
+```
+
+No cambies el `name`. Tiene que seguir coincidiendo con el nombre de la carpeta.
+
+### 5. Abre una sesión nueva del agente
+
+El agente descubre las skills al empezar. Si la sesión ya estaba abierta, ciérrala y vuelve a abrirla en ese proyecto.
+
+### 6. Comprueba que las lee
+
+Escribe `/` en el chat. Tienen que aparecer `brainstorming` y `writing-plans`.
+
+### 7. Especifica la idea
+
+```text
+/brainstorming
+Quiero especificar y desglosar esta idea: ...
+No armes el plan todavía.
+No escribas código.
+```
+
+Lee el diseño, corrígelo si hace falta y apruébalo. El resultado de este paso es la especificación.
+
+### 8. Arma el plan
+
+```text
+/writing-plans
+Usa la especificación que acabas de aprobar.
+Arma solo el plan.
+No escribas código.
+```
+
+El resultado de este paso es el plan de tareas. Revísalo antes de construir.
+
+## Dónde lee las skills cada agente
+
+| Agente | Carpeta del proyecto | Carpeta personal |
+|---|---|---|
+| Cursor / Grok Build | `.agents/skills/` o `.cursor/skills/` | `~/.agents/skills/` o `~/.cursor/skills/` |
+| Claude Code | `.claude/skills/` | `~/.claude/skills/` |
+| Codex | `.agents/skills/` | `~/.agents/skills/` |
+
+Claude Code no lee `.agents/skills/`. Si usas Claude Code, copia las carpetas a `.claude/skills/`.
+
+## Si el agente no las muestra
+
+Revisa que:
+
+- copiaste la carpeta completa
+- el nombre de la carpeta coincide con el `name` de `SKILL.md`
+- existe `SKILL.md` dentro de esa carpeta
+- la carpeta está en el directorio de skills de ese agente
+- abriste una sesión nueva después de copiarlas
