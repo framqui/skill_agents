@@ -154,10 +154,10 @@ Si algo no se entiende o falta definirlo, pregúntame antes de seguir.
 
 ```text
 /documentation
-Documenta este repositorio.
+Documenta el README.
 ```
 
-La skill revisa el proyecto y escribe o actualiza la documentación. El texto visible queda en el idioma que definas. Si no defines uno, el valor por defecto es español.
+Si pides el README, la skill lee el proyecto y escribe o actualiza `README.md` con lo que el código realmente hace. El texto visible queda en el idioma que definas. Si no defines uno, el valor por defecto es español.
 
 ## Dónde lee las skills cada agente
 

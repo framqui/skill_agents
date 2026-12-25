@@ -16,13 +16,37 @@ disable-model-invocation: true
 
 Write clear, maintainable technical documentation for different audiences and purposes.
 
+## README
+
+When the user asks to document the README, write or update `README.md` at the repository root.
+
+1. Read the repository: the current README if it exists, the code, the commands, the configuration, and any existing docs.
+2. Document only what the project actually does. Do not invent features, commands, or setup steps.
+3. If a fact needed for the README is missing or unclear, ask before writing it.
+4. Write or replace `README.md` so a new reader can understand and use the project.
+5. Keep commands and examples copied from the real project, and make sure those commands match the code.
+
+The README must include:
+
+- What this is and why it exists
+- Quick start, so a reader can get a first successful result
+- Installation or setup
+- Configuration and usage
+- The commands or entry points a user actually runs
+
+Add a contributing section only when the repository already has a contribution path or the user asks for one.
+
+If `README.md` already exists, update it to match the current project. Keep sections that are still true. Remove or rewrite sections that no longer match the code.
+
 ## Document Types
 
 ### README
 - What this is and why it exists
 - Quick start (< 5 minutes to first success)
+- Installation or setup
 - Configuration and usage
-- Contributing guide
+- Commands or entry points the user runs
+- Contributing guide, only when the repository has a contribution path or the user asks for one
 
 ### API Documentation
 - Endpoint reference with request/response examples
