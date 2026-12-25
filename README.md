@@ -4,6 +4,8 @@ Repositorio de skills para agentes. Una skill no es un programa. Es una carpeta 
 
 La carpeta que se descarga para copiar a otro proyecto es `skills/`. Este repositorio también trae las mismas skills en `.agents/skills/` y `.cursor/skills/`, que son las carpetas que un agente lee cuando trabaja dentro de este repo.
 
+Copia y configura solo lo que tu agente y tu proyecto usan. No es necesario poner lo que no vas a usar.
+
 ## Inicio rápido
 
 Clona el repo, entra en él y abre una sesión nueva del agente en esa carpeta:
@@ -75,7 +77,9 @@ README.md
 
 Copia la carpeta entera. Si copias solo `SKILL.md` de `brainstorming`, la skill queda incompleta.
 
-`.agents/skills/` y `.cursor/skills/` son iguales entre sí. Frente a `skills/`, la única diferencia está en `brainstorming` y `writing-plans`: las copias que lee el agente en este repo incluyen `disable-model-invocation: true`, para que solo se usen cuando las llamas. En `skills/`, esas dos skills todavía no traen esa línea. `development` y `documentation` ya la traen en las tres copias.
+`.agents/skills/` y `.cursor/skills/` son iguales entre sí. En esas copias, las cuatro skills incluyen `disable-model-invocation: true`, para que el agente las use solo cuando las llamas.
+
+En `skills/`, `development` y `documentation` ya traen esa línea. `brainstorming` y `writing-plans` la traen solo si la añades al copiarlas, y solo hace falta si quieres que el agente no las active por su cuenta.
 
 ## Usarlas en otro proyecto
 
@@ -92,6 +96,8 @@ cd /ruta/a/tu-proyecto
 ```
 
 ### 3. Copia las carpetas al directorio que lee el agente
+
+Usa uno de estos destinos, el que lee tu agente. No hace falta copiarlas a todos.
 
 Para Cursor, Grok Build o Codex:
 
@@ -123,11 +129,13 @@ cp -R /tmp/skill_agents/skills/development ~/.agents/skills/
 cp -R /tmp/skill_agents/skills/documentation ~/.agents/skills/
 ```
 
-En un agente en la nube, las skills que cuentan son las del proyecto. Las carpetas personales de otra máquina no llegan solas a esa sesión. Si el agente tiene que verlas en el repo, copia las carpetas al proyecto y deja esos archivos en el repositorio.
+En un agente en la nube, copia las carpetas al proyecto y deja esos archivos en el repositorio.
 
 ### 4. Haz que solo se usen cuando tú las llames
 
-Por defecto, un agente puede activar una skill sola si cree que encaja. `development` y `documentation` ya traen esta línea. `brainstorming` y `writing-plans` en `skills/` no la traen. Para evitar la activación automática, abre el `SKILL.md` de cada skill copiada desde `skills/` y añade esto en el bloque inicial, entre las dos líneas `---`:
+Este paso es opcional. Úsalo solo si quieres que el agente no active la skill por su cuenta.
+
+`development` y `documentation` ya traen esta línea. `brainstorming` y `writing-plans` en `skills/` no la traen. Si la quieres, abre el `SKILL.md` de cada skill copiada desde `skills/` y añade esto en el bloque inicial, entre las dos líneas `---`:
 
 ```yaml
 disable-model-invocation: true
@@ -190,7 +198,7 @@ Si pides el README, la skill lee el proyecto y escribe o actualiza `README.md` c
 | Claude Code | `.claude/skills/` | `~/.claude/skills/` |
 | Codex | `.agents/skills/` | `~/.agents/skills/` |
 
-Claude Code no lee `.agents/skills/`. Si usas Claude Code, copia las carpetas a `.claude/skills/`. Este repositorio no incluye `.claude/skills/`.
+Si usas Claude Code, copia las carpetas a `.claude/skills/`.
 
 ## Si el agente no las muestra
 
@@ -200,7 +208,7 @@ Revisa que:
 - el nombre de la carpeta coincide con el `name` de `SKILL.md`
 - existe `SKILL.md` dentro de esa carpeta
 - la carpeta está en el directorio de skills de ese agente
-- en este repo, las carpetas que lee el agente son `.agents/skills/` y `.cursor/skills/`, no `skills/`
+- en este repo, las carpetas que lee el agente son `.agents/skills/` y `.cursor/skills/`
 - si el agente trabaja en la nube, esas carpetas están en el repositorio
 - abriste una sesión nueva después de copiarlas o de subirlas
 
